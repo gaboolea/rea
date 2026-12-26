@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/gabarito";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-ink: #0b2540;
+  --color-deep: #071a2e;
+  --color-navy: #123556;
+  --color-muted: #4a5f74;
+  --color-line: #d9e4e4;
+  --color-ground: #f3f7f6;
+  --color-green: #08754a;
+  --color-green-dark: #065c3a;
+  --color-mint: #63e6a6;
+  --color-mint-soft: #e2f6ec;
+  --color-haze: #b9cbdb;
+  --color-sun: #f4b63f;
+  --color-sun-soft: #fff2d3;
+  --color-sun-ink: #744a00;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fdebe9;
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+  --font-display: "Gabarito Variable", "Onest Variable", sans-serif;
+  --radius-card: 1.125rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-lift: 0 10px 28px -14px rgb(7 26 46 / 0.35);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    accent-color: var(--color-green);
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  [role="button"],
+  select,
+  label:has(input[type="checkbox"], input[type="radio"]) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-mint);
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-deep);
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  dialog {
+    margin: auto;
+  }
+  dialog::backdrop {
+    background: rgb(7 26 46 / 0.55);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 74rem;
+    margin-inline: auto;
+    padding-inline: 1.125rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 1.75rem;
+    }
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      transform 0.25s var(--ease-out-expo);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+  }
+  .btn svg {
+    flex: none;
+  }
+  .btn-primary {
+    background: var(--color-green);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-green-dark);
+  }
+  .btn-mint {
+    background: var(--color-mint);
+    color: var(--color-deep);
+  }
+  .btn-mint:hover:not(:disabled) {
+    background: #8bf0be;
+  }
+  .btn-outline {
+    border: 1px solid #b4c6c9;
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .btn-ghost {
+    color: var(--color-muted);
+    padding-inline: 0.75rem;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: #e6eeee;
+    color: var(--color-ink);
+  }
+  .btn-danger {
+    background: var(--color-danger);
+    color: #fff;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: #8f1d17;
+  }
+  .btn-sm {
+    min-height: 2.375rem;
+    padding: 0.375rem 0.875rem;
+    font-size: 0.9rem;
+    border-radius: 0.65rem;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.875rem;
+    border: 1px solid #a9bcc0;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 0.625rem 0.875rem;
+    color: var(--color-ink);
+    caret-color: var(--color-green);
+    transition: border-color 0.2s;
+  }
+  .field:hover {
+    border-color: #7f979d;
+  }
+  .field:focus {
+    outline: 2px solid var(--color-green);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+  .field::placeholder {
+    color: #5d7185;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  textarea.field {
+    min-height: 7.5rem;
+    resize: vertical;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 0.5rem;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .link {
+    color: var(--color-green);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .prose-legal h2 {
+    font-size: 1.35rem;
+    margin: 2.25rem 0 0.6rem;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    max-width: 70ch;
+    margin-bottom: 0.75rem;
+  }
+  .prose-legal ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  table.data {
+    width: 100%;
+    font-size: 0.925rem;
+    border-collapse: collapse;
+  }
+  table.data th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-muted);
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+  }
+  table.data td {
+    padding: 0.875rem 1rem;
+    border-top: 1px solid var(--color-line);
+    vertical-align: top;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Etiquetas de precio sobre el mapa */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #dfe9ea;
+  z-index: 0;
+}
+.leaflet-container a {
+  color: var(--color-green);
+}
+.price-pin {
+  width: auto !important;
+  height: auto !important;
+}
+.price-pin span {
+  display: inline-block;
+  transform: translate(-50%, -100%);
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 10px 10px 10px 2px;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px -3px rgb(7 26 46 / 0.5);
+}
+.price-pin.hot span {
+  background: var(--color-sun);
+  color: var(--color-deep);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.rise {
+  animation: rise 0.5s var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
